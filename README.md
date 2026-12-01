@@ -61,8 +61,8 @@ Targets matched out of 180 (rate in %).
 | # | Method | Trained on | Top-1 | Top-5 | Top-20 | p<sub>Holm</sub> vs TCSPv3 |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | TCSPv3 | template library | 130 (72.2) | 159 | 163 (90.6) |  |
-| 2 | CrystalFlow | MP-20 | 115 (63.9) | 121 | 130 (72.2) | 0.036 |
-| 3 | MaskGXT † | MP-20 | 113 (62.8) | 116 | 119 (66.1) | 0.027 |
+| 2 | MaskGXT † | MP-20 | 119 (66.1) | 128 | 131 (72.8) | 0.108 |
+| 3 | CrystalFlow | MP-20 | 115 (63.9) | 121 | 130 (72.2) | 0.036 |
 | 4 | Crystalite | MP-20 | 112 (62.2) | 120 | 132 (73.3) | 0.035 |
 | 5 | OMatG | MP-20 | 107 (59.4) | 116 | 124 (68.9) | 0.003 |
 | 6 | Uni-3DAR | MP-20 | 105 (58.3) | 110 | 114 (63.3) | 0.003 |
@@ -79,6 +79,8 @@ Targets matched out of 180 (rate in %).
 | 17 | CrystalFormer | Alex-20s | 12 (6.7) | 13 | 13 (7.2) | <0.001 |
 
 † MaskGXT: locally retrained MP-20 checkpoint; supports cells of up to 20 atoms (4 T180 targets count as misses).
+Its candidates are relaxed with ORB-v3 and ranked by relaxed energy since 2026-11-30; earlier versions of this
+table scored them unrelaxed in single-point-energy order.
 On T180 the Holm correction is over the 15 other generators, as in the paper; the MaskGXT p-value is unadjusted.
 
 ## Top-1 on all test sets
@@ -89,8 +91,8 @@ global structure searches were run on T46 only.
 | Method | T180 (n=180) | T46 (n=46) | T240 (n=240) | T800 (n=800) |
 |---|---:|---:|---:|---:|
 | TCSPv3 | 130 (72.2) | 35 (76.1) | 149 (62.1) | 518 (64.8) |
+| MaskGXT | 119 (66.1) | 31 (67.4) | 147 (61.3) | 71 (8.9) |
 | CrystalFlow | 115 (63.9) | 26 (56.5) | 130 (54.2) | 70 (8.8) |
-| MaskGXT | 113 (62.8) | 30 (65.2) | 139 (57.9) | 76 (9.5) |
 | Crystalite | 112 (62.2) | 27 (58.7) | 124 (51.7) | 72 (9.0) |
 | OMatG | 107 (59.4) | 27 (58.7) | 117 (48.8) | 73 (9.1) |
 | Uni-3DAR | 105 (58.3) | 32 (69.6) | 124 (51.7) | 64 (8.0) |
