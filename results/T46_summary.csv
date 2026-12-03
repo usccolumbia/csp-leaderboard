@@ -3,9 +3,9 @@ rank,method,family,trained_on,n_targets,targets_with_candidates,top1,top1_pct,to
 2,Uni-3DAR,Token sequence models,MP-20,46,45,32,69.6,56.5,82.6,32,33,71.7,58.7,84.8,65.2,29,0.688,
 3,MaskGXT,Token sequence models,MP-20,46,45,31,67.4,54.3,80.4,34,34,73.9,60.9,87.0,63.0,29,0.688,"Locally retrained MP-20 checkpoint; supports cells of up to 20 atoms, larger targets count as misses. On T180 its p-value is unadjusted (not in the paper's 15-comparison Holm family). Candidates ORB-v3 relaxed (500 steps, fmax 0.01) and ranked by relaxed energy since 2026-11-30, as for the other generators."
 4,Crystalite,Diffusion / score-based,MP-20,46,46,27,58.7,43.5,71.7,28,32,69.6,56.5,82.6,56.5,25,0.116,
-5,OMatG,Flow / ODE,MP-20,46,46,27,58.7,45.7,71.7,28,30,65.2,52.2,78.3,50.0,23,0.0469,
-6,uFlowCSP,Flow / ODE,MP-20,46,46,27,58.7,43.5,71.7,30,30,65.2,50.0,78.3,56.5,25,0.0469,
-7,EquiCSP,Diffusion / score-based,MP-20,46,46,27,58.7,43.5,71.7,29,29,63.0,47.8,76.1,56.5,26,0.0859,
+5,OMatG,Flow / ODE,MP-20,46,46,27,58.7,45.7,71.7,28,30,65.2,52.2,78.3,50.0,23,0.0391,
+6,EquiCSP,Diffusion / score-based,MP-20,46,46,27,58.7,43.5,71.7,29,29,63.0,47.8,76.1,56.5,26,0.0859,
+7,uFlowCSP,Flow / ODE,MP-20,46,46,26,56.5,41.3,69.6,31,32,69.6,56.5,82.6,58.7,24,0.0352,
 8,CrystalFlow,Flow / ODE,MP-20,46,46,26,56.5,41.3,69.6,27,31,67.4,54.3,80.4,52.2,24,0.0352,
 9,DiffCSP,Diffusion / score-based,MP-20,46,46,26,56.5,41.3,69.6,28,31,67.4,54.3,80.4,54.3,25,0.0352,
 10,USPEX,Global structure search,none (search),46,41,26,56.5,43.5,71.7,28,30,65.2,52.2,78.3,47.8,21,0.0352,T46 only; global search. Being re-run with MatterSim relaxation for all targets; numbers are provisional.

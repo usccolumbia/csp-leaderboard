@@ -64,10 +64,10 @@ Targets matched out of 180 (rate in %).
 | 2 | MaskGXT † | MP-20 | 119 (66.1) | 128 | 131 (72.8) | 0.108 |
 | 3 | CrystalFlow | MP-20 | 115 (63.9) | 121 | 130 (72.2) | 0.036 |
 | 4 | Crystalite | MP-20 | 112 (62.2) | 120 | 132 (73.3) | 0.035 |
-| 5 | OMatG | MP-20 | 107 (59.4) | 116 | 124 (68.9) | 0.003 |
-| 6 | Uni-3DAR | MP-20 | 105 (58.3) | 110 | 114 (63.3) | 0.003 |
-| 7 | EquiCSP | MP-20 | 102 (56.7) | 111 | 119 (66.1) | <0.001 |
-| 8 | uFlowCSP | MP-20 | 101 (56.1) | 117 | 120 (66.7) | <0.001 |
+| 5 | uFlowCSP § | MP-20 | 109 (60.6) | 126 | 129 (71.7) | 0.006 |
+| 6 | OMatG | MP-20 | 107 (59.4) | 116 | 124 (68.9) | 0.004 |
+| 7 | Uni-3DAR | MP-20 | 105 (58.3) | 110 | 114 (63.3) | 0.004 |
+| 8 | EquiCSP | MP-20 | 102 (56.7) | 111 | 119 (66.1) | <0.001 |
 | 9 | MatterGen | MP-20 | 97 (53.9) | 110 | 119 (66.1) | <0.001 |
 | 10 | DiffCSP | MP-20 | 97 (53.9) | 108 | 115 (63.9) | <0.001 |
 | 11 | cond-CDVAE | MP-20 | 72 (40.0) | 82 | 86 (47.8) | <0.001 |
@@ -82,6 +82,8 @@ Targets matched out of 180 (rate in %).
 Its candidates are relaxed with ORB-v3 and ranked by relaxed energy since 2026-11-30; earlier versions of this
 table scored them unrelaxed in single-point-energy order.
 On T180 the Holm correction is over the 15 other generators, as in the paper; the MaskGXT p-value is unadjusted.
+§ uFlowCSP: updated version (GitHub code 6ff042d; MP-20 checkpoint mf_pe_cross, seed 9, epoch 699; 5 sampling steps,
+28 raw samples) since 2026-12-03; earlier versions of this table used the original uFlowCSP release.
 
 ## Top-1 on all test sets
 
@@ -94,10 +96,10 @@ global structure searches were run on T46 only.
 | MaskGXT | 119 (66.1) | 31 (67.4) | 147 (61.3) | 71 (8.9) |
 | CrystalFlow | 115 (63.9) | 26 (56.5) | 130 (54.2) | 70 (8.8) |
 | Crystalite | 112 (62.2) | 27 (58.7) | 124 (51.7) | 72 (9.0) |
+| uFlowCSP | 109 (60.6) | 26 (56.5) | 130 (54.2) | 67 (8.4) |
 | OMatG | 107 (59.4) | 27 (58.7) | 117 (48.8) | 73 (9.1) |
 | Uni-3DAR | 105 (58.3) | 32 (69.6) | 124 (51.7) | 64 (8.0) |
 | EquiCSP | 102 (56.7) | 27 (58.7) | 112 (46.7) | 65 (8.1) |
-| uFlowCSP | 101 (56.1) | 27 (58.7) | 104 (43.3) | 58 (7.2) |
 | MatterGen | 97 (53.9) | 25 (54.3) | 103 (42.9) | 43 (5.4) |
 | DiffCSP | 97 (53.9) | 26 (56.5) | 105 (43.8) | 61 (7.6) |
 | cond-CDVAE | 72 (40.0) | 17 (37.0) | 76 (31.7) | 37 (4.6) |
