@@ -49,8 +49,8 @@ energy; the metrics are then applied to that ranked list.
 ## Reproducing the published T180 statistics
 
 ```bash
-python metrics/compare.py --wide results/T180_per_target.csv --reference TCSPv3 --exclude MaskGXT
+python metrics/compare.py --wide results/T180_per_target.csv --reference TCSPv3
 ```
 
 This gives the top-1 and top-20 intervals and the Holm-corrected p-values of the paper (for example CrystalFlow:
-30 targets solved by TCSPv3 only, 15 by CrystalFlow only, p<sub>Holm</sub> = 0.036).
+30 targets solved by TCSPv3 only, 15 by CrystalFlow only, p<sub>Holm</sub> = 0.107).

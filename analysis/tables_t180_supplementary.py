@@ -1,10 +1,10 @@
-"""LaTeX bodies of the supplementary T180 tables for all 16 methods (coverage/strict, space-group tolerance, arity, algorithm-only targets)."""
+"""LaTeX bodies of the supplementary T180 tables for all 17 methods (coverage/strict, space-group tolerance, arity, algorithm-only targets)."""
 import json, re
 from pathlib import Path
 import pandas as pd
 from pymatgen.core import Composition
 HERE = Path(__file__).resolve().parent; R = str(HERE / 'data') + '/'; OUT = HERE / 'output' / 'tables'; OUT.mkdir(parents=True, exist_ok=True)
-NAMES = {'tcspv3':'TCSPv3','crystalflow':'CrystalFlow','crystalite':'Crystalite','omatg':'OMatG','uni3dar':'Uni-3DAR','equicsp':'EquiCSP','uflowcsp':'uFlowCSP','diffcsp':'DiffCSP','mattergen':'MatterGen','cond-cdvae':'cond-CDVAE','gemsdiff':'GemsDiff','tgdmat':'TGDMat','cdvae':'CDVAE','symmcd':'SymmCD','crystalgrw':'CrystalGRW','crystalformer':'CrystalFormer'}
+NAMES = {'tcspv3':'TCSPv3','maskgxt':'MaskGXT','crystalflow':'CrystalFlow','crystalite':'Crystalite','omatg':'OMatG','uni3dar':'Uni-3DAR','equicsp':'EquiCSP','uflowcsp':'uFlowCSP','diffcsp':'DiffCSP','mattergen':'MatterGen','cond-cdvae':'cond-CDVAE','gemsdiff':'GemsDiff','tgdmat':'TGDMat','cdvae':'CDVAE','symmcd':'SymmCD','crystalgrw':'CrystalGRW','crystalformer':'CrystalFormer'}
 d = pd.read_csv(R+'t180_topk_sg_per_case_all.csv'); d = d[d.algorithm.isin(NAMES)]
 s = pd.read_csv(R+'t180_strict_primitive_per_case.csv')
 q = json.load(open(HERE.parent / 'testsets/T180/queries.json'))

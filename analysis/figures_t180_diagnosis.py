@@ -1,8 +1,8 @@
-"""Results figures of the diagnosis paper for the 16 algorithms with T180 results.
+"""Results figures of the diagnosis paper for the 17 algorithms with T180 results.
 
 Reads  data/{t180_topk_sg_per_case_all.csv, t180_all_algorithms_summary.csv, raw_top1_cascade.csv, bootstrap_ci_topk.csv}
 Writes output/diagnosis_figures/:
-  fig_technique_dendrogram   technique dendrogram + feature matrix (16 algorithms)
+  fig_technique_dendrogram   technique dendrogram + feature matrix (17 algorithms)
   fig_overall_performance    (a) cumulative match rate vs k, (b) top-1 / top-20 dumbbell
   fig_bucket_composition     (a) F0-F9 composition of the RAW top-1, (b) relaxation lift
   fig_cluster_profile        technique-cluster level profile
@@ -37,7 +37,7 @@ RCSV = OUT
 INK, INK2, GRID = tc.INK, tc.INK2, tc.GRID
 KEY = {"TCSPv3": "tcspv3", "CrystalFlow": "crystalflow", "Crystalite": "crystalite", "OMatG": "omatg", "Uni-3DAR": "uni3dar",
        "uFlowCSP": "uflowcsp", "EquiCSP": "equicsp", "MatterGen": "mattergen", "DiffCSP": "diffcsp", "cond-CDVAE": "cond-cdvae",
-       "GemsDiff": "gemsdiff", "TGDMat": "tgdmat", "SymmCD": "symmcd", "CrystalGRW": "crystalgrw", "CrystalFormer": "crystalformer", "CDVAE": "cdvae"}
+       "GemsDiff": "gemsdiff", "TGDMat": "tgdmat", "SymmCD": "symmcd", "CrystalGRW": "crystalgrw", "CrystalFormer": "crystalformer", "CDVAE": "cdvae", "MaskGXT": "maskgxt"}
 FAM = tc.FAMILIES
 # bucket groups for the stacked bars (ordered by severity); Okabe-Ito colors
 GROUPS = [("F0  matched as generated", ["F0"], "#0072B2"),
@@ -108,23 +108,23 @@ def fig_dendrogram(df, Z):
 
 def fig_overall(order, topk, summ, fam):
     CI = pd.read_csv(RIN / "bootstrap_ci_topk.csv")
-    fig = plt.figure(figsize=(11.4, 5.2)); gs = fig.add_gridspec(1, 2, width_ratios=[1.05, 1.0], wspace=0.55)
+    fig = plt.figure(figsize=(11.4, 5.2)); gs = fig.add_gridspec(1, 2, width_ratios=[1.05, 1.0], wspace=0.68)
     ax = fig.add_subplot(gs[0]); ks = np.arange(1, 21); ends = {}
     for name in order:
         g = topk[topk.name == name]; y = rate_curve(g); f = fam[name]; _, c, m = FAM[f]
-        lw, z = (3.0, 5) if name == "TCSPv3" else (1.4, 3)
-        ax.plot(ks, y, color=c, lw=lw, marker=m, markersize=3.6 if name != "TCSPv3" else 5, markevery=[0, 4, 19], zorder=z, alpha=1.0 if name == "TCSPv3" else 0.9)
+        lw, z = (1.4, 3)
+        ax.plot(ks, y, color=c, lw=lw, marker=m, markersize=3.6, markevery=[0, 4, 19], zorder=z, alpha=0.9, ls="--" if name == "TCSPv3" else "-")
         ends[name] = y[-1]
     names = list(ends); ys = spread([ends[n] for n in names], 3.6)
     for n, y in zip(names, ys):
         c = FAM[fam[n]][1]
         ax.plot([20.0, 20.9, 21.5], [ends[n], y, y], color=c, lw=0.8, clip_on=False, solid_capstyle="round")
-        ax.text(21.7, y, n, va="center", fontsize=7.8, color=INK, fontweight="bold" if n == "TCSPv3" else "normal", clip_on=False)
+        ax.text(21.7, y, n, va="center", fontsize=7.8, color=INK, clip_on=False)
     ax.set_xlim(1, 20); ax.set_ylim(0, 100); ax.set_xticks([1, 5, 10, 15, 20]); ax.set_xlabel("Number of candidates considered, k")
     ax.set_ylabel("Targets matched within top-k (%, of 180)"); ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
     ax.text(-0.14, 1.03, "a", transform=ax.transAxes, fontsize=12, fontweight="bold")
     # dumbbell
-    ax2 = fig.add_subplot(gs[1]); t = summ.loc[[n for n in order if n in summ.index]].sort_values("top1", ascending=True)
+    ax2 = fig.add_subplot(gs[1]); t = summ.loc[[n for n in order if n in summ.index]].sort_values("top1", ascending=True); t = pd.concat([t.loc[["TCSPv3"]], t.drop("TCSPv3")])
     for i, (name, r) in enumerate(t.iterrows()):
         f = fam[name]; _, c, m = FAM[f]
         ax2.hlines(i, r["top1%"], r["top20%"], color=GRID, lw=3, zorder=1)
@@ -135,9 +135,9 @@ def fig_overall(order, topk, summ, fam):
         ax2.scatter(r["top1%"], i, s=46, color=c, marker=m, edgecolor="white", zorder=3)
         ax2.scatter(r["top20%"], i, s=46, facecolor="white", edgecolor=c, marker=m, linewidth=1.5, zorder=3)
         ax2.text(CI[(CI.algo == name) & (CI.k == 20)].iloc[0].hi + 1.5, i, f"{int(r.top1)} / {int(r.top20)}", va="center", fontsize=7.6, color=INK2)
-    ax2.set_yticks(range(len(t))); ax2.set_yticklabels(t.index, fontsize=8.4)
+    ax2.set_yticks(range(len(t))); ax2.set_yticklabels(list(t.index), fontsize=8.4)
     for tl in ax2.get_yticklabels():
-        if tl.get_text() == "TCSPv3": tl.set_fontweight("bold")
+        pass
     ax2.set_xlim(0, 122); ax2.set_xticks([0, 20, 40, 60, 80, 100]); ax2.set_xlabel("Match rate (%): top-1 (filled), top-20 (open), 95% CI"); ax2.grid(axis="x", color=GRID, lw=0.8); ax2.set_axisbelow(True)
     ax2.text(-0.30, 1.03, "b", transform=ax2.transAxes, fontsize=12, fontweight="bold")
     family_legend(fig, set(fam.values()), loc="lower center", bbox_to_anchor=(0.5, -0.12), ncol=6, columnspacing=1.2, handletextpad=0.3)
@@ -168,7 +168,7 @@ def fig_buckets(order, raw, summ, fam):
     for i, name in enumerate(order):
         fam_marker(ax, -2.2, i, fam[name], 6.5)
     for tl in ax.get_yticklabels():
-        if tl.get_text() == "TCSPv3": tl.set_fontweight("bold")
+        pass
     # separators between technique clusters (consecutive same-family leaves)
     for i in range(n - 1):
         if fam[order[i]] != fam[order[i + 1]]: ax.axhline(i + 0.5, color=INK2, lw=0.6, ls=(0, (3, 3)))

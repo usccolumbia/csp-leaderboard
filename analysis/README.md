@@ -26,7 +26,7 @@ python numbers_t180.py                # numbers quoted in the text: paired tests
 | File | Contents |
 |---|---|
 | `t180_topk_sg_per_case_all.csv` | per method and target: number of valid candidates, rank of the first match, top-1 space group of candidate and reference at `symprec` 0.1 and 0.01 |
-| `raw_top1_cascade.csv` | per method and target: F0–F9 diagnosis of the raw (unrelaxed) top-1 candidate with the axis metrics behind it, computed with [`csp_bench`](../csp_bench) |
+| `raw_top1_cascade.csv` | per method and target: F0–F9 diagnosis of the raw (unrelaxed) top-1 candidate with the axis metrics behind it, computed with [`csp_bench`](../csp_bench); `dE_free` is empty where the free relaxation collapsed (MaskGXT, mp-3252038) |
 | `t180_all_algorithms_summary.csv` | per method: summary of the diagnosis |
 | `bootstrap_ci_topk.csv` | per method: top-1/5/20 with 95% bootstrap intervals (reproduced by `metrics/compare.py`) |
 | `t180_strict_primitive_per_case.csv` | per method and target: rank of the first match when both structures are reduced to primitive cells and matched without `primitive_cell` (sensitivity check) |

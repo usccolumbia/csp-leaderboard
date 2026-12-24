@@ -15,6 +15,7 @@ from .bonding import align_sites
 from .mlip import MLIP
 
 FOUND_LOWER_THRESHOLD_EV = -0.005  # eV/atom; below this, call it a better polymorph, not an error
+COLLAPSE_THRESHOLD_EV = -0.5       # eV/atom; below this, the potential collapsed (e.g. overlapping atoms), not a polymorph
 
 
 @dataclass
@@ -22,6 +23,7 @@ class EnergyMetrics:
     dE: float                 # E(relaxed pred) - E(relaxed gt), per atom — primary metric
     d_hull: float | None      # paired e_above_hull delta, when a phase-diagram context is supplied
     found_lower: bool         # pred relaxed BELOW the reference entry — not a failure, its own bucket (F8)
+    collapsed: bool = False   # relaxation ended unphysically far below the reference; dE is then meaningless
 
 
 def energy_metrics(pred: Structure, gt: Structure, mlip: MLIP, hull_context=None) -> EnergyMetrics:
@@ -39,7 +41,13 @@ def energy_metrics(pred: Structure, gt: Structure, mlip: MLIP, hull_context=None
     if hull_context is not None:
         d_hull = hull_context.e_above_hull(pred, mlip) - hull_context.e_above_hull(gt, mlip)
 
-    return EnergyMetrics(dE=dE, d_hull=d_hull, found_lower=(dE < FOUND_LOWER_THRESHOLD_EV))
+    collapsed = dE < COLLAPSE_THRESHOLD_EV
+    return EnergyMetrics(
+        dE=dE,
+        d_hull=d_hull,
+        found_lower=(dE < FOUND_LOWER_THRESHOLD_EV and not collapsed),
+        collapsed=collapsed,
+    )
 
 
 # ---------------------------------------------------------------------------

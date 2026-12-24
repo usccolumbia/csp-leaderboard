@@ -4,7 +4,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent; R=str(HERE/'data')+'/'; O=HERE/'output'/'tables'; O.mkdir(parents=True,exist_ok=True); O=str(O)+'/'
 d=pd.read_csv(R+'t180_topk_sg_per_case_all.csv')
 lib=json.load(open(R+'library_prototype_counts.json')); mp=json.load(open(R+'mp20_prototype_counts.json'))
-NAMES={'tcspv3':'TCSPv3','crystalflow':'CrystalFlow','crystalite':'Crystalite','omatg':'OMatG','uni3dar':'Uni-3DAR','uflowcsp':'uFlowCSP','equicsp':'EquiCSP','mattergen':'MatterGen','diffcsp':'DiffCSP','cond-cdvae':'cond-CDVAE','gemsdiff':'GemsDiff','tgdmat':'TGDMat','symmcd':'SymmCD','crystalgrw':'CrystalGRW','crystalformer':'CrystalFormer','cdvae':'CDVAE'}
+NAMES={'tcspv3':'TCSPv3','maskgxt':'MaskGXT','crystalflow':'CrystalFlow','crystalite':'Crystalite','omatg':'OMatG','uni3dar':'Uni-3DAR','uflowcsp':'uFlowCSP','equicsp':'EquiCSP','mattergen':'MatterGen','diffcsp':'DiffCSP','cond-cdvae':'cond-CDVAE','gemsdiff':'GemsDiff','tgdmat':'TGDMat','symmcd':'SymmCD','crystalgrw':'CrystalGRW','crystalformer':'CrystalFormer','cdvae':'CDVAE'}
 d=d[d.algorithm.isin(NAMES)]
 d['sm1']=d.sm_rank.le(1); d['sm5']=d.sm_rank.le(5); d['sm20']=d.sm_rank.le(20)
 d['sg1']=d.top1_sg1.fillna(False).astype(bool); d['sg01']=d.top1_sg01.fillna(False).astype(bool)

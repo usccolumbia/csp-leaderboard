@@ -9,9 +9,9 @@ import matplotlib.pyplot as plt
 HERE = Path(__file__).resolve().parent; R = HERE / "data"; OUT = HERE / "output" / "paper_figures"
 t = pd.read_csv(R / "t180_topk_sg_per_case_all.csv"); md = pd.read_csv(HERE.parent / "testsets/T180/metadata.csv").set_index("material_id")
 mp20 = json.loads((R / "mp20_prototype_counts.json").read_text())
-LEAD = ["crystalflow", "crystalite", "omatg", "uni3dar", "equicsp", "uflowcsp", "mattergen", "diffcsp"]
+LEAD = ["maskgxt", "crystalflow", "crystalite", "omatg", "uni3dar", "equicsp", "uflowcsp", "mattergen", "diffcsp"]
 OLD = ["cond-cdvae", "gemsdiff", "tgdmat", "cdvae", "symmcd", "crystalgrw", "crystalformer"]
-GROUPS = [("Template (TCSPv3)", ["tcspv3"], "#2a78d6"), ("Eight leading generators", LEAD, "#e69f00"), ("Seven older / specialised models", OLD, "#7a6fb0")]
+GROUPS = [("Template (TCSPv3)", ["tcspv3"], "#2a78d6"), ("Nine leading generators", LEAD, "#e69f00"), ("Seven older / specialised models", OLD, "#7a6fb0")]
 ids = sorted(md.index); t["hit"] = (t.sm_rank <= 1).fillna(False).astype(bool)
 H = {a: t[t.algorithm == a].set_index("material_id").hit.reindex(ids).fillna(False).to_numpy() for a in t.algorithm.unique()}
 def wilson(k, n, z=1.96):

@@ -61,12 +61,12 @@ Targets matched out of 180 (rate in %).
 | # | Method | Trained on | Top-1 | Top-5 | Top-20 | p<sub>Holm</sub> vs TCSPv3 |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | TCSPv3 | template library | 130 (72.2) | 159 | 163 (90.6) |  |
-| 2 | MaskGXT † | MP-20 | 119 (66.1) | 128 | 131 (72.8) | 0.108 |
-| 3 | CrystalFlow | MP-20 | 115 (63.9) | 121 | 130 (72.2) | 0.036 |
-| 4 | Crystalite | MP-20 | 112 (62.2) | 120 | 132 (73.3) | 0.035 |
-| 5 | uFlowCSP § | MP-20 | 109 (60.6) | 126 | 129 (71.7) | 0.006 |
-| 6 | OMatG | MP-20 | 107 (59.4) | 116 | 124 (68.9) | 0.004 |
-| 7 | Uni-3DAR | MP-20 | 105 (58.3) | 110 | 114 (63.3) | 0.004 |
+| 2 | MaskGXT † | MP-20 | 119 (66.1) | 128 | 131 (72.8) | 0.177 |
+| 3 | uFlowCSP § | MP-20 | 118 (65.6) | 128 | 131 (72.8) | 0.177 |
+| 4 | CrystalFlow | MP-20 | 115 (63.9) | 121 | 130 (72.2) | 0.107 |
+| 5 | Crystalite | MP-20 | 112 (62.2) | 120 | 132 (73.3) | 0.070 |
+| 6 | OMatG | MP-20 | 107 (59.4) | 116 | 124 (68.9) | 0.005 |
+| 7 | Uni-3DAR | MP-20 | 105 (58.3) | 110 | 114 (63.3) | 0.005 |
 | 8 | EquiCSP | MP-20 | 102 (56.7) | 111 | 119 (66.1) | <0.001 |
 | 9 | MatterGen | MP-20 | 97 (53.9) | 110 | 119 (66.1) | <0.001 |
 | 10 | DiffCSP | MP-20 | 97 (53.9) | 108 | 115 (63.9) | <0.001 |
@@ -81,9 +81,9 @@ Targets matched out of 180 (rate in %).
 † MaskGXT: locally retrained MP-20 checkpoint; supports cells of up to 20 atoms (4 T180 targets count as misses).
 Its candidates are relaxed with ORB-v3 and ranked by relaxed energy since 2026-11-30; earlier versions of this
 table scored them unrelaxed in single-point-energy order.
-On T180 the Holm correction is over the 15 other generators, as in the paper; the MaskGXT p-value is unadjusted.
-§ uFlowCSP: updated version (GitHub code 6ff042d; MP-20 checkpoint mf_pe_cross, seed 9, epoch 699; 5 sampling steps,
-28 raw samples) since 2026-12-03; earlier versions of this table used the original uFlowCSP release.
+On T180 the Holm correction is over all 16 generators, as in the paper.
+§ uFlowCSP: updated version (GitHub code 6ff042d; MP-20 checkpoint trained at a fixed origin, seed 9, epoch 699; 5 sampling
+steps, 28 raw samples) since 2026-12-23. The version shown from 2026-12-03 matched 109 T180 targets at top-1.
 
 ## Top-1 on all test sets
 
@@ -94,9 +94,9 @@ global structure searches were run on T46 only.
 |---|---:|---:|---:|---:|
 | TCSPv3 | 130 (72.2) | 35 (76.1) | 149 (62.1) | 518 (64.8) |
 | MaskGXT | 119 (66.1) | 31 (67.4) | 147 (61.3) | 71 (8.9) |
+| uFlowCSP | 118 (65.6) | 30 (65.2) | 137 (57.1) | 72 (9.0) |
 | CrystalFlow | 115 (63.9) | 26 (56.5) | 130 (54.2) | 70 (8.8) |
 | Crystalite | 112 (62.2) | 27 (58.7) | 124 (51.7) | 72 (9.0) |
-| uFlowCSP | 109 (60.6) | 26 (56.5) | 130 (54.2) | 67 (8.4) |
 | OMatG | 107 (59.4) | 27 (58.7) | 117 (48.8) | 73 (9.1) |
 | Uni-3DAR | 105 (58.3) | 32 (69.6) | 124 (51.7) | 64 (8.0) |
 | EquiCSP | 102 (56.7) | 27 (58.7) | 112 (46.7) | 65 (8.1) |
@@ -109,11 +109,9 @@ global structure searches were run on T46 only.
 | SymmCD | 40 (22.2) | 7 (15.2) | 42 (17.5) | 9 (1.1) |
 | CrystalGRW | 23 (12.8) | 8 (17.4) | 23 (9.6) | 7 (0.9) |
 | CrystalFormer | 12 (6.7) | 3 (6.5) | 14 (5.8) | – |
-| USPEX ‡ | – | 26 (56.5) | – | – |
+| USPEX | – | 29 (63.0) | – | – |
 | MAGUS | – | 23 (50.0) | – | – |
 | XtalOpt | – | 17 (37.0) | – | – |
-
-‡ USPEX is being re-run so that every search relaxes candidates with MatterSim; its T46 numbers are provisional.
 
 Full tables are in [`results/`](results): `<set>_summary.csv` (top-1/5/20 with intervals, space-group agreement,
 consensus and paired tests) and `T180_per_target.csv` (for every target and method: matched at top-1, matched at

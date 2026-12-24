@@ -28,12 +28,16 @@ reference gives its bucket.
 | F2 | matches after rescaling to the reference volume |
 | F3a | matches after a symmetry-constrained relaxation |
 | F3b | matches after a free relaxation |
-| F8 | relaxes to a structure lower in energy than the reference |
+| F8 | relaxes to a structure more than 5 meV/atom lower in energy than the reference |
 | F4 | correct decorated Wyckoff positions, wrong energy basin |
 | F5 | correct space group, wrong Wyckoff decoration |
 | F6 | correct crystal system or topology, wrong space group |
 | F7 | correct local coordination, wrong assembly |
 | F9 | wrong local coordination |
+
+A free relaxation that ends more than 0.5 eV/atom below the reference is a collapse of the potential, usually from
+overlapping atoms, not a better structure. Its energy is discarded and F4–F9 decide the bucket. In the paper this affects
+one T180 candidate (MaskGXT, mp-3252038); the largest gap accepted as F8 on T180 is 0.12 eV/atom.
 
 ## Installation and use
 
@@ -42,7 +46,7 @@ From the repository root:
 ```bash
 pip install -e .                  # core dependencies
 pip install -e ".[mattersim]"     # the potential used in the paper
-pytest csp_bench/tests            # 22 tests; tests that need a potential are marked slow and skipped
+pytest csp_bench/tests            # 26 tests; tests that need a potential are marked slow and skipped
 ```
 
 ```python

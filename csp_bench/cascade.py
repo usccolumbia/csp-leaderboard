@@ -12,6 +12,8 @@ figure a true decomposition rather than a set of overlapping indicators.
     F3a  symmetry-constrained-relax recoverable (predicted SG held)
     F3b  free-relax recoverable (SG allowed to drift)
     F8   pred relaxes BELOW the reference — a better polymorph, not a failure
+         (more than 0.5 eV/atom below is a collapse of the potential, not F8:
+         the energy is discarded and F4-F9 decide)
     F4   correct decorated Wyckoff, wrong basin (unrecoverable)
     F5   correct space group, wrong Wyckoff decoration
     F6   correct crystal system or topology, wrong space group
