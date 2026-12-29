@@ -3,8 +3,8 @@
 **Live leaderboard:** [MaterialsAtlas.org/csp-leaderboard](http://MaterialsAtlas.org/csp-leaderboard)
 
 Test sets and key results for crystal structure prediction (CSP) from the paper **"A diagnostic framework and leaderboard
-for benchmarking crystal structure prediction"** (Y. Feng, L. Tao, J. Hu, R. Dong, L. Wei, S. Dey, R. Rogers, M. Hu and
-J. Hu; in preparation). Machine Learning and Evolution Lab, University of South Carolina.
+for benchmarking crystal structure prediction"** (Y. Feng, L. Tao, J. Hu, R. Dong, L. Wei, S. Dey, R. Rogers, M. Hu,
+Y. Tong and J. Hu; in preparation). Machine Learning and Evolution Lab, University of South Carolina.
 
 * **Four leakage-audited test sets** (release v3.1, 8 October 2026): T46, T180, T240 and T800, with reference CIFs and
   the formula queries given to every method.
