@@ -15,6 +15,9 @@ Y. Tong and J. Hu; in preparation). Machine Learning and Evolution Lab, Universi
   failed prediction to one of ten failure modes (F0–F9) along symmetry, lattice, bonding and energy axes.
 * **Analysis** ([`analysis/`](analysis)): scripts that reproduce Figs. 2-4, Table 2, the supplementary diagnosis figures and the quoted
   T180 numbers of the paper from per-target tables.
+* **Archived on Zenodo** (release v3.1): the ranked candidate structures of all 17 methods on T180
+  ([10.5281/zenodo.25738378](https://doi.org/10.5281/zenodo.25738378)), and this repository
+  ([10.5281/zenodo.25738400](https://doi.org/10.5281/zenodo.25738400)).
 
 ## Test sets
 
