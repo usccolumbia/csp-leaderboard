@@ -1,15 +1,15 @@
 # Analysis
 
-Scripts that reproduce Figs. 2-4, the T180 tables and the quoted T180 numbers of the paper from the per-target tables in
-[`data/`](data). They need `numpy`, `pandas`, `scipy`, `matplotlib` and `pymatgen`, and write to `output/`.
+Scripts that reproduce Figs. 2-4, Table 2, Supplementary Figs. S2-S21 and the quoted T180 numbers of the paper from the
+per-target tables in [`data/`](data). They need `numpy`, `pandas`, `scipy`, `matplotlib` and `pymatgen`, and write to `output/`.
 
 ```bash
 cd analysis
-python figures_transfer_failure.py    # Figs. 3 and 4
-python figures_t180_diagnosis.py      # Fig. 2, the supplementary diagnosis figures and the method cards
-python figure_failure_regimes.py      # T180 regime figure of an earlier version (run before numbers_t180.py)
-python tables_t180.py                 # Table 2 and the pairwise and prototype-availability tables
-python tables_t180_supplementary.py   # Supplementary tables: coverage, space-group tolerance, arity, generator-only targets
+python figures_t180_diagnosis.py      # Figs. 2 and 3, Supplementary Figs. S2-S4 and the method cards (S5-S21)
+python figure_failure_regimes.py      # Fig. 4 (run before numbers_t180.py)
+python figures_transfer_failure.py    # additional figures, not in the paper: T800 cell size, and failure modes of generators and searches
+python tables_t180.py                 # Table 2, and pairwise and prototype-availability tables
+python tables_t180_supplementary.py   # additional tables: coverage, space-group tolerance, arity, generator-only targets
 python numbers_t180.py                # numbers quoted in the text: paired tests, complementarity, prototype availability
 ```
 
@@ -40,4 +40,4 @@ python numbers_t180.py                # numbers quoted in the text: paired tests
 
 The tables were produced from the 20 ranked candidates of every method with the evaluator in [`metrics/`](../metrics)
 and the diagnosis package [`csp_bench`](../csp_bench). TCSPv3 is relaxed and ranked with ORB-v3 like the generators.
-The framework flowchart (Fig. 1) and the F0–F9 cascade diagram are drawings and have no script.
+The framework overview (Fig. 1) and the F0–F9 cascade diagram (Supplementary Fig. S1) are drawings and have no script.

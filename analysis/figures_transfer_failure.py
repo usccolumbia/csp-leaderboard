@@ -1,4 +1,4 @@
-"""Figs. 3 and 4 of the paper: where methods stop working (fig_transfer) and why they fail (fig_failure_modes).
+"""Additional figures, not in the paper: where methods stop working (fig_transfer) and why they fail (fig_failure_modes).
 The plotted values are also written to output/tables/transfer_failure_values.json."""
 import json
 from pathlib import Path
@@ -36,7 +36,7 @@ def panel(ax, letter, x, y): ax.text(x, y, letter, transform=ax.transAxes, fontw
 def grid(ax): ax.grid(axis="y", color="#e6e6e6", lw=.6); ax.set_axisbelow(True)
 
 
-# ---------------------------------------------------------------- Fig. 3
+# ---------------------------------------------------------------- fig_transfer
 fig = plt.figure(figsize=(7.2, 5.0))
 gs = fig.add_gridspec(2, 2, height_ratios=[1.25, 1], width_ratios=[.72, 1], hspace=.52, wspace=.28)
 ax = fig.add_subplot(gs[0, :])
@@ -71,7 +71,7 @@ for ax, G, xlabel, letter in ((fig.add_subplot(gs[1, 0]), proto, "Same prototype
     if letter == "b": ax.set_ylabel("Top-1 match rate (%)")
 for e in ("pdf", "png"): fig.savefig(O / f"fig_transfer.{e}", dpi=300, bbox_inches="tight")
 
-# ---------------------------------------------------------------- Fig. 4
+# ---------------------------------------------------------------- fig_failure_modes
 MODES = [("F0 matched as generated", ["F0"], "#0072B2"), ("F1–F3 fixed by symmetrizing, rescaling or relaxing", ["F1", "F2", "F3a", "F3b"], "#56B4E9"),
          ("F8 relaxes below the reference", ["F8"], "#009E73"), ("F4–F5 right symmetry, wrong structure", ["F4", "F5"], "#E69F00"),
          ("F6–F7 right crystal system or coordination", ["F6", "F7"], "#CC79A7"), ("F9 wrong local chemistry", ["F9"], "#D55E00"), ("no valid candidate", ["none"], "#c4c4bd")]

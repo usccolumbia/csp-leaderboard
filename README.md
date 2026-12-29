@@ -13,8 +13,8 @@ J. Hu; in preparation). Machine Learning and Evolution Lab, University of South 
   failure modes of every method on T180.
 * **Code**: the metrics ([`metrics/`](metrics)) and the diagnostic package [`csp_bench`](csp_bench), which assigns each
   failed prediction to one of ten failure modes (F0–F9) along symmetry, lattice, bonding and energy axes.
-* **Analysis** ([`analysis/`](analysis)): scripts that reproduce Figs. 2-4, the T180 tables and the quoted T180 numbers of the paper
-  from per-target tables.
+* **Analysis** ([`analysis/`](analysis)): scripts that reproduce Figs. 2-4, Table 2, the supplementary diagnosis figures and the quoted
+  T180 numbers of the paper from per-target tables.
 
 ## Test sets
 
