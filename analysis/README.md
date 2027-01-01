@@ -5,7 +5,7 @@ per-target tables in [`data/`](data). They need `numpy`, `pandas`, `scipy`, `mat
 
 ```bash
 cd analysis
-python figures_t180_diagnosis.py      # Figs. 2 and 3, Supplementary Figs. S2-S4 and the method cards (S5-S21)
+python figures_t180_diagnosis.py      # Figs. 2 and 3, Supplementary Figs. S2, S20 and S21, and the method cards (S3-S19)
 python figure_failure_regimes.py      # Fig. 4 (run before numbers_t180.py)
 python figures_transfer_failure.py    # additional figures, not in the paper: T800 cell size, and failure modes of generators and searches
 python tables_t180.py                 # Table 2, and pairwise and prototype-availability tables
