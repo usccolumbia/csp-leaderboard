@@ -3,8 +3,8 @@
 **Live leaderboard:** [MaterialsAtlas.org/csp-leaderboard](http://MaterialsAtlas.org/csp-leaderboard)
 
 Test sets and key results for crystal structure prediction (CSP) from the paper **"A diagnostic framework and leaderboard
-for benchmarking crystal structure prediction"** (Y. Feng, L. Tao, J. Hu, R. Dong, L. Wei, S. Dey, R. Rogers, M. Hu,
-Y. Tong and J. Hu; in preparation). Machine Learning and Evolution Lab, University of South Carolina.
+for benchmarking crystal structure prediction"** (Y. Feng, J. Hu, R. Dong, L. Tao, L. Wei, S. Dey, R. Rogers, M. Hu
+and J. Hu; in preparation). Machine Learning and Evolution Lab, University of South Carolina.
 
 * **Four leakage-audited test sets** (release v3.1, 8 October 2026): T46, T180, T240 and T800, with reference CIFs and
   the formula queries given to every method.
@@ -15,10 +15,11 @@ Y. Tong and J. Hu; in preparation). Machine Learning and Evolution Lab, Universi
   failed prediction to one of ten failure modes (F0–F9) along symmetry, lattice, bonding and energy axes.
 * **Analysis** ([`analysis/`](analysis)): scripts that reproduce Figs. 2-4, Table 2, the supplementary diagnosis figures and the quoted
   T180 numbers of the paper from per-target tables.
-* **Archived on Zenodo** (release v3.1): the ranked candidate structures of all 17 methods on T180
-  ([10.5281/zenodo.25738378](https://doi.org/10.5281/zenodo.25738378); for GemsDiff and
-  CrystalFormer that record holds the candidates of the released checkpoints, see ‡ below), and this repository
-  ([10.5281/zenodo.25738400](https://doi.org/10.5281/zenodo.25738400)).
+* **Archived on Zenodo** (version 3.1.1): the ranked candidate structures of all 17 methods on T180
+  ([10.5281/zenodo.25867369](https://doi.org/10.5281/zenodo.25867369)), and this repository
+  ([10.5281/zenodo.25867410](https://doi.org/10.5281/zenodo.25867410)). Version 3.1 of the predictions
+  ([10.5281/zenodo.25738378](https://doi.org/10.5281/zenodo.25738378)) holds the GemsDiff and CrystalFormer candidates of the
+  released checkpoints, see ‡ below.
 
 ## Test sets
 
