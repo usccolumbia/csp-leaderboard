@@ -16,7 +16,8 @@ Y. Tong and J. Hu; in preparation). Machine Learning and Evolution Lab, Universi
 * **Analysis** ([`analysis/`](analysis)): scripts that reproduce Figs. 2-4, Table 2, the supplementary diagnosis figures and the quoted
   T180 numbers of the paper from per-target tables.
 * **Archived on Zenodo** (release v3.1): the ranked candidate structures of all 17 methods on T180
-  ([10.5281/zenodo.25738378](https://doi.org/10.5281/zenodo.25738378)), and this repository
+  ([10.5281/zenodo.25738378](https://doi.org/10.5281/zenodo.25738378); for GemsDiff and
+  CrystalFormer that record holds the candidates of the released checkpoints, see ‡ below), and this repository
   ([10.5281/zenodo.25738400](https://doi.org/10.5281/zenodo.25738400)).
 
 ## Test sets
@@ -73,13 +74,13 @@ Targets matched out of 180 (rate in %).
 | 8 | EquiCSP | MP-20 | 102 (56.7) | 111 | 119 (66.1) | <0.001 |
 | 9 | MatterGen | MP-20 | 97 (53.9) | 110 | 119 (66.1) | <0.001 |
 | 10 | DiffCSP | MP-20 | 97 (53.9) | 108 | 115 (63.9) | <0.001 |
-| 11 | cond-CDVAE | MP-20 | 72 (40.0) | 82 | 86 (47.8) | <0.001 |
-| 12 | GemsDiff | MP-20 | 62 (34.4) | 64 | 66 (36.7) | <0.001 |
+| 11 | GemsDiff ‡ | MP-20 | 83 (46.1) | 90 | 92 (51.1) | <0.001 |
+| 12 | cond-CDVAE | MP-20 | 72 (40.0) | 82 | 86 (47.8) | <0.001 |
 | 13 | TGDMat | MP-20 | 50 (27.8) | 52 | 53 (29.4) | <0.001 |
 | 14 | CDVAE | MP-20 | 48 (26.7) | 52 | 53 (29.4) | <0.001 |
 | 15 | SymmCD | MP-20 | 40 (22.2) | 45 | 49 (27.2) | <0.001 |
-| 16 | CrystalGRW | Alex-MP-20 | 23 (12.8) | 24 | 24 (13.3) | <0.001 |
-| 17 | CrystalFormer | Alex-20s | 12 (6.7) | 13 | 13 (7.2) | <0.001 |
+| 16 | CrystalFormer ‡ | MP-20 | 40 (22.2) | 43 | 46 (25.6) | <0.001 |
+| 17 | CrystalGRW | Alex-MP-20 | 23 (12.8) | 24 | 24 (13.3) | <0.001 |
 
 † MaskGXT: locally retrained MP-20 checkpoint; supports cells of up to 20 atoms (4 T180 targets count as misses).
 Its candidates are relaxed with ORB-v3 and ranked by relaxed energy since 2026-11-30; earlier versions of this
@@ -87,6 +88,10 @@ table scored them unrelaxed in single-point-energy order.
 On T180 the Holm correction is over all 16 generators, as in the paper.
 § uFlowCSP: updated version (GitHub code 6ff042d; MP-20 checkpoint trained at a fixed origin, seed 9, epoch 699; 5 sampling
 steps, 28 raw samples) since 2026-12-23. The version shown from 2026-12-03 matched 109 T180 targets at top-1.
+‡ GemsDiff and CrystalFormer: trained by us on the MP-20 training split with the authors' code, since 2027-01-01. Earlier
+versions showed the released checkpoints, trained on 78,600 Materials Project structures (GemsDiff; listed here as MP-20 by
+mistake) and on Alex-20s (CrystalFormer); they matched 62 and 12 T180 targets at top-1. CrystalFormer is sampled in space
+group P1 only, where its sampler can fix the atom counts, although it was trained with the space group of each structure.
 
 ## Top-1 on all test sets
 
@@ -105,13 +110,13 @@ global structure searches were run on T46 only.
 | EquiCSP | 102 (56.7) | 27 (58.7) | 112 (46.7) | 65 (8.1) |
 | MatterGen | 97 (53.9) | 25 (54.3) | 103 (42.9) | 43 (5.4) |
 | DiffCSP | 97 (53.9) | 26 (56.5) | 105 (43.8) | 61 (7.6) |
+| GemsDiff | 83 (46.1) | 22 (47.8) | 91 (37.9) | 40 (5.0) |
 | cond-CDVAE | 72 (40.0) | 17 (37.0) | 76 (31.7) | 37 (4.6) |
-| GemsDiff | 62 (34.4) | 15 (32.6) | 65 (27.1) | 31 (3.9) |
 | TGDMat | 50 (27.8) | 17 (37.0) | 50 (20.8) | 21 (2.6) |
 | CDVAE | 48 (26.7) | 12 (26.1) | 48 (20.0) | 18 (2.2) |
 | SymmCD | 40 (22.2) | 7 (15.2) | 42 (17.5) | 9 (1.1) |
+| CrystalFormer | 40 (22.2) | 10 (21.7) | 40 (16.7) | 9 (1.1) |
 | CrystalGRW | 23 (12.8) | 8 (17.4) | 23 (9.6) | 7 (0.9) |
-| CrystalFormer | 12 (6.7) | 3 (6.5) | 14 (5.8) | – |
 | USPEX | – | 29 (63.0) | – | – |
 | MAGUS | – | 23 (50.0) | – | – |
 | XtalOpt | – | 17 (37.0) | – | – |
